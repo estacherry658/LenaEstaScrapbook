@@ -69,11 +69,17 @@ label{display:block;font-size:1.7rem;margin-bottom:12px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 // ===== CHANGE THESE =====
-const SUPABASE_URL = "NEXT_PUBLIC_SUPABASE_URL=https://xwtbarbxvgqklpyumuyb.supabase.co";   // from Supabase (see SETUP.md)
-const SUPABASE_KEY = "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_LI_7YKw5gMLJiDvZFwtLlw_mhqoGXXP";   // the publishable / anon key, never the secret key
+const SUPABASE_URL = "";   // from Supabase (see SETUP.md)
+const SUPABASE_KEY = "";   // the publishable / anon key, never the secret key
 // ========================
 const $ = id => document.getElementById(id);
-const db = SUPABASE_URL ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+let db = null;
+try {
+  if (SUPABASE_URL) db = supabase.createClient(SUPABASE_URL.trim().replace(/\/+$/, ""), SUPABASE_KEY.trim());
+} catch (err) {
+  document.getElementById("status").textContent = "Setup problem: " + err.message + ". Check the URL and key pasted into index.html.";
+}
+addEventListener("unhandledrejection", e => document.getElementById("status").textContent = "Something went wrong: " + (e.reason?.message || e.reason));
 let memories = [], userId = null, current = null;
 const starters = [{caption: "Our very first photo together"}, {caption: "The trip the sealed the deal"}];
 const watcher = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), {threshold: .2});
@@ -198,7 +204,7 @@ $("login").onsubmit = async e => {
 };
 
 if (db) db.auth.getSession().then(({data}) => data.session ? enter(data.session.user) : $("login").hidden = false);
-else enter();
+else if (!SUPABASE_URL) enter();
 </script>
 </body>
 </html>
