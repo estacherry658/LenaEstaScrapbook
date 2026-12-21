@@ -69,8 +69,8 @@ label{display:block;font-size:1.7rem;margin-bottom:12px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 // ===== CHANGE THESE =====
-const SUPABASE_URL = "";   // from Supabase (see SETUP.md)
-const SUPABASE_KEY = "";   // the publishable / anon key, never the secret key
+const SUPABASE_URL = "NEXT_PUBLIC_SUPABASE_URL=https://xwtbarbxvgqklpyumuyb.supabase.co";   // from Supabase (see SETUP.md)
+const SUPABASE_KEY = "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_LI_7YKw5gMLJiDvZFwtLlw_mhqoGXXP";   // the publishable / anon key, never the secret key
 // ========================
 const $ = id => document.getElementById(id);
 const db = SUPABASE_URL ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
